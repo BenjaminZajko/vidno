@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vidno – the camera that films the match on its own</title>
+<meta name="description" content="Vidno is a sports camera that follows the play on its own and has the goals and a summary ready after the match. A project in development.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9ebe8">
+<meta property="og:title" content="Vidno – the camera that films the match on its own">
+<meta property="og:description" content="It follows the play, zooms in on the action and has the goals and a summary ready after the match.">
+<meta property="og:image" content="https://benjaminzajko.github.io/vidno/img/og.jpg">
+<link rel="alternate" hreflang="sk" href="https://benjaminzajko.github.io/vidno/">
+<link rel="alternate" hreflang="en" href="https://benjaminzajko.github.io/vidno/en/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip the animation</a>
+
+<header class="top" id="top">
+  <a class="mark" href="#start" aria-label="Vidno, top of the page">vidn<i></i></a>
+  <nav aria-label="Main navigation">
+    <a href="#demo">Demo</a>
+    <a href="#results">Results</a>
+    <a href="#price">Price</a>
+    <a class="lang" href="../" hreflang="sk" lang="sk" aria-label="Slovenská verzia">SK</a>
+  </nav>
+</header>
+
+<main>
+  <section class="film" id="start" aria-label="Introducing the camera">
+    <span class="anchor" id="demo"></span>
+    <div class="stage">
+      <canvas id="pitch" role="img" aria-label="3D demo of an attack and a goal on a football pitch. The orange frame shows which part of the picture the camera picks."></canvas>
+      <canvas id="cam" role="img" aria-label="3D design of the Vidno camera: a white cylinder with a lens on an aluminium pole."></canvas>
+
+      <div class="say hero" data-in="-1" data-out=".34">
+        <h1>Films the <br>whole match <br>on its own.</h1>
+        <p>Vidno follows the play, zooms in on the action and has the goals and a summary ready after the match.</p>
+      </div>
+      <div class="say right" data-in=".95" data-out="1.75">
+        <h2>One button.</h2>
+        <p>Switch it on before the match and off when it ends. It recognises the sport and the pitch by itself.</p>
+      </div>
+      <div class="say" data-in="2.45" data-out="3.15">
+        <h2>One lens for the whole pitch.</h2>
+        <p>It stands on a pole by the touchline. Nobody has to turn it or watch over it.</p>
+      </div>
+      <div class="say low" data-in="4.45" data-out="5.25">
+        <h2>What the camera sees.</h2>
+        <p>The whole pitch at once. The orange frame marks where the play is.</p>
+      </div>
+      <div class="say low" data-in="6.0" data-out="99">
+        <h2>What you see.</h2>
+        <p>The picture moves with the play. The players and the framing in this demo follow data from a real goal.</p>
+      </div>
+      <noscript><img class="still" src="../cam/l/000.webp" alt="3D design of the Vidno camera"></noscript>
+      <video id="play" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+  </section>
+
+  <section class="after" id="results">
+    <div class="wrap">
+      <h2>Ready after the match.</h2>
+      <p class="lead">The video and an overview are waiting on the memory card. This is one real match, processed by the software from kick-off to full time.</p>
+
+      <figure class="match">
+        <div class="result">
+          <p class="score"><span class="home">Red</span><strong>5<i>:</i>1</strong><span class="away">Pink</span></p>
+          <figcaption>The score and all six goals agree with the match record. The minutes differ by two at most.</figcaption>
+        </div>
+        <ol class="line" aria-label="Goals in the match"></ol>
+      </figure>
+
+      <dl class="gets">
+        <div><dt>Full match</dt><dd>A Full HD video in which the picture follows the play from start to finish.</dd></div>
+        <div><dt>Goals and chances</dt><dd>Short clips you can send to the team straight away.</dd></div>
+        <div><dt>Summary</dt><dd>Times of the key events, distance covered, top speed and a movement map.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="field">
+    <img src="../img/ihrisko.jpg" width="2400" height="1350" loading="lazy" alt="3D design of the Vidno camera on a pole by the touchline, with the pitch and players in front of it.">
+    <div class="over">
+      <h2>Seven sports.</h2>
+      <p class="names">Football, basketball, handball, ice&nbsp;hockey, volleyball, rugby, water&nbsp;polo</p>
+      <p>It recognises the sport from the picture. Today it finds goals and the score in football, and baskets in basketball. In the other sports it follows the play and picks out interesting moments.</p>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <div class="wrap">
+      <div>
+        <h2>€300</h2>
+        <p class="lead">Preliminary price. The camera is in development: the software has already processed real matches, the device is still a 3D design.</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Picture</dt><dd>films in 4K, video in Full HD</dd></div>
+        <div><dt>Controls</dt><dd>one button</dd></div>
+        <div><dt>Sport and pitch</dt><dd>recognised automatically</dd></div>
+        <div><dt>Storage</dt><dd>memory card</dd></div>
+        <div><dt>Internet</dt><dd>not needed for recording</dd></div>
+        <div><dt>Placement</dt><dd>by the touchline, at least 3 m high</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark" aria-hidden="true">vidn<i></i></span>
+    <p>A project in development, December 2026. The camera in the pictures is a 3D design, not a finished product.</p>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

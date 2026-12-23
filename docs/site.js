@@ -3,6 +3,10 @@
   /* The film: scrolling turns the camera, flies into its lens and ends in the picture it makes.
      Everything is drawn from one number, S = scrolled screens, so it can be stopped or reversed anywhere. */
   const $ = (s) => document.querySelector(s);
+  const root = new URL('.', document.currentScript.src).href;      // pictures are shared by both languages
+  const T = document.documentElement.lang === 'en'
+    ? { ticks: ['Kick-off', 'Half-time', 'Full time'], shown: 'goal in the demo' }
+    : { ticks: ['Výkop', 'Polčas', 'Koniec'], shown: 'gól z ukážky' };
   const film = $('.film'), top = $('.top'), says = [...document.querySelectorAll('.say')];
   const camC = $('#cam'), pitchC = $('#pitch'), cam = camC.getContext('2d'), pitch = pitchC.getContext('2d', { alpha: false });
   const video = $('#play'), calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,7 +47,7 @@
   function read() { want = clamp(-film.getBoundingClientRect().top / vh, 0, film.offsetHeight / vh - 1); }
 
   /* ---- frames of the camera: a coarse set first, then the gaps ---- */
-  const dir = small ? 'cam/s/' : 'cam/l/', imgs = new Array(M.n);
+  const dir = root + (small ? 'cam/s/' : 'cam/l/'), imgs = new Array(M.n);
   const order = [0];
   for (const st of [16, 8, 4, 2, 1]) for (let i = 0; i < M.n; i += st) if (!order.includes(i)) order.push(i);
   let next = 0;
@@ -192,22 +196,22 @@
   }
 
   /* goals of the match, minute by minute as the program found them */
-  const GOALS = [[29, 0, 'gól z ukážky', -7], [32, 0, '', 7], [44, 0, '', -5], [52, 1], [63, 0, '', -5], [67, 0, '', 5]];
-  $('.line').innerHTML = [[0, 'Výkop'], [45, 'Polčas'], [90, 'Koniec']].map(([m, t]) => `<li class="tick" style="--m:${m}"><span>${t}</span></li>`).join('')
+  const GOALS = [[29, 0, T.shown, -7], [32, 0, '', 7], [44, 0, '', -5], [52, 1], [63, 0, '', -5], [67, 0, '', 5]];
+  $('.line').innerHTML = [0, 45, 90].map((m, i) => [m, T.ticks[i]]).map(([m, t]) => `<li class="tick" style="--m:${m}"><span>${t}</span></li>`).join('')
     + GOALS.map(([m, away, note, dx = 0]) => `<li class="goal${away ? ' away' : ''}" style="--m:${m};--dx:${dx}px"><i></i><b>${m}'</b>${note ? `<span>${note}</span>` : ''}</li>`).join('');
 
   const start = () => {
     addEventListener('scroll', read, { passive: true });
     addEventListener('resize', size);
     poster.onload = () => { dirty = true; };
-    poster.src = 'img/gol.jpg';
-    video.src = small ? 'gol-s.mp4' : 'gol.mp4';
+    poster.src = root + 'img/gol.jpg';
+    video.src = root + (small ? 'gol-s.mp4' : 'gol.mp4');
     size();
     for (let i = 0; i < 6; i++) pull();
     /* the video waits until the first frames are here */
     setTimeout(() => { video.preload = 'auto'; video.load(); }, 900);
     requestAnimationFrame(tick);
   };
-  fetch('gol.json').then((r) => r.json()).then((c) => { M.crop = c; dirty = true; }).catch(() => {});
+  fetch(root + 'gol.json').then((r) => r.json()).then((c) => { M.crop = c; dirty = true; }).catch(() => {});
   start();
 }
