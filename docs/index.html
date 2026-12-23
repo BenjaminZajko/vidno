@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vidno – kamera, ktorá nahrá zápas sama</title>
+<meta name="description" content="Vidno je športová kamera, ktorá sama sleduje hru a po zápase pripraví góly aj súhrn. Projekt vo vývoji.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9ebe8">
+<meta property="og:title" content="Vidno – kamera, ktorá nahrá zápas sama">
+<meta property="og:description" content="Sleduje hru, priblíži akciu a po zápase pripraví góly aj súhrn.">
+<meta property="og:image" content="https://benjaminzajko.github.io/vidno/img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#po-zapase">Preskočiť animáciu</a>
+
+<header class="top" id="top">
+  <a class="mark" href="#uvod" aria-label="Vidno, začiatok stránky">vidn<i></i></a>
+  <nav aria-label="Hlavná navigácia">
+    <a href="#ukazka">Ukážka</a>
+    <a href="#po-zapase">Po zápase</a>
+    <a href="#cena">Cena</a>
+  </nav>
+</header>
+
+<main>
+  <section class="film" id="uvod" aria-label="Predstavenie kamery">
+    <span class="anchor" id="ukazka"></span>
+    <div class="stage">
+      <canvas id="pitch" role="img" aria-label="3D ukážka útoku a gólu na futbalovom ihrisku. Oranžový rámik ukazuje, ktorú časť obrazu kamera vyberie."></canvas>
+      <canvas id="cam" role="img" aria-label="3D návrh kamery Vidno: biely valec s objektívom na hliníkovom stĺpiku."></canvas>
+
+      <div class="say hero" data-in="-1" data-out=".34">
+        <h1>Nahrá <br>celý zápas <br>bez kameramana.</h1>
+        <p>Vidno sleduje hru, približuje akciu a po zápase ti pripraví góly aj súhrn.</p>
+      </div>
+      <div class="say right" data-in=".95" data-out="1.75">
+        <h2>Jedno tlačidlo.</h2>
+        <p>Zapneš ju pred zápasom a vypneš po ňom. Šport aj ihrisko spozná sama.</p>
+      </div>
+      <div class="say" data-in="2.45" data-out="3.15">
+        <h2>Jeden objektív na celé ihrisko.</h2>
+        <p>Stojí na stĺpiku pri čiare. Nikto ju nemusí otáčať ani strážiť.</p>
+      </div>
+      <div class="say low" data-in="4.45" data-out="5.25">
+        <h2>Toto vidí kamera.</h2>
+        <p>Celé ihrisko naraz. V oranžovom rámiku je miesto, kde sa práve hrá.</p>
+      </div>
+      <div class="say low" data-in="6.0" data-out="99">
+        <h2>Toto uvidíš ty.</h2>
+        <p>Obraz sa posúva s hrou. Hráči a výrez na ukážke idú podľa dát zo skutočného gólu.</p>
+      </div>
+      <noscript><img class="still" src="cam/l/000.webp" alt="3D návrh kamery Vidno"></noscript>
+      <video id="play" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+  </section>
+
+  <section class="after" id="po-zapase">
+    <div class="wrap">
+      <h2>Po zápase je hotovo.</h2>
+      <p class="lead">Na pamäťovej karte nájdeš video aj prehľad. Takto vyzerá jeden skutočný zápas, ktorý program spracoval od výkopu po koniec.</p>
+
+      <figure class="match">
+        <div class="result">
+          <p class="score"><span class="home">Červení</span><strong>5<i>:</i>1</strong><span class="away">Ružoví</span></p>
+          <figcaption>Skóre aj všetkých šesť gólov sedí so zápisom zo zápasu. Minúty sa líšia najviac o dve.</figcaption>
+        </div>
+        <ol class="line" aria-label="Góly v zápase"></ol>
+      </figure>
+
+      <dl class="gets">
+        <div><dt>Celý zápas</dt><dd>Full HD video, v ktorom obraz sleduje hru od začiatku do konca.</dd></div>
+        <div><dt>Góly a šance</dt><dd>Krátke klipy, ktoré môžeš hneď poslať tímu.</dd></div>
+        <div><dt>Súhrn</dt><dd>Minúty udalostí, odbehnuté kilometre, najvyššia rýchlosť a mapa pohybu.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="field">
+    <img src="img/ihrisko.jpg" width="2400" height="1350" loading="lazy" alt="3D návrh kamery Vidno na stĺpiku pri postrannej čiare. Pred ňou je ihrisko s hráčmi.">
+    <div class="over">
+      <h2>Sedem športov.</h2>
+      <p class="names">Futbal, basketbal, hádzaná, hokej, volejbal, rugby, vodné pólo</p>
+      <p>Šport rozpozná sama z obrazu. Góly a skóre dnes hľadá vo futbale, koše v basketbale. V ostatných športoch sleduje hru a vyberá zaujímavé momenty.</p>
+    </div>
+  </section>
+
+  <section class="price" id="cena">
+    <div class="wrap">
+      <div>
+        <h2>300 €</h2>
+        <p class="lead">Predbežná cena. Kamera je vo vývoji: program už spracoval skutočné zápasy, zariadenie je zatiaľ 3D návrh.</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Obraz</dt><dd>sníma v 4K, video v Full HD</dd></div>
+        <div><dt>Ovládanie</dt><dd>jedno tlačidlo</dd></div>
+        <div><dt>Šport a ihrisko</dt><dd>rozpozná sama</dd></div>
+        <div><dt>Ukladanie</dt><dd>pamäťová karta</dd></div>
+        <div><dt>Internet</dt><dd>na nahrávanie netreba</dd></div>
+        <div><dt>Miesto</dt><dd>pri postrannej čiare, aspoň 3 m vysoko</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark" aria-hidden="true">vidn<i></i></span>
+    <p>Projekt vo vývoji, december 2026. Kamera na obrázkoch je 3D návrh, nie hotový výrobok.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
