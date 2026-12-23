@@ -169,7 +169,7 @@
     if (on) { if (S < 4.6) video.currentTime = 0; video.play().catch(() => { playing = false; }); } else video.pause();
   }
 
-  let vt = -1;
+  let vt = -1, warm = false;
   function tick(now) {
     requestAnimationFrame(tick);
     const dt = Math.min((now - last) / 1000, .25); last = now;
@@ -177,7 +177,8 @@
     if (Math.abs(to - S) > .0004) { S = calm.matches ? to : S + (to - S) * (1 - Math.exp(-dt / .085)); dirty = true; } else if (S !== to) { S = to; dirty = true; }
     const near = film.getBoundingClientRect().bottom > 0;
     const seen = near && S > 3.4;
-    play(seen && !document.hidden);
+    play(near && S > 2.5 && !document.hidden);        // starts before it is seen, so the flight stays smooth
+    if (S > 3.2 && !warm) { warm = true; drawPitch(0); }
     if (seen && video.currentTime !== vt) { vt = video.currentTime; dirty = true; }
     bar();
     if (!dirty) return;
