@@ -172,7 +172,7 @@
   let vt = -1;
   function tick(now) {
     requestAnimationFrame(tick);
-    const dt = Math.min((now - last) / 1000, .05); last = now;
+    const dt = Math.min((now - last) / 1000, .25); last = now;
     const to = want;
     if (Math.abs(to - S) > .0004) { S = calm.matches ? to : S + (to - S) * (1 - Math.exp(-dt / .085)); dirty = true; } else if (S !== to) { S = to; dirty = true; }
     const near = film.getBoundingClientRect().bottom > 0;
